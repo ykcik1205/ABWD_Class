@@ -1,0 +1,45 @@
+<div class="container-fluid">
+    <form [formGroup]="regForm">
+        <h3 class = "text-center">{{'Courses Register Form' | uppercase}}</h3>
+        <div class="mb-3">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" class="form-control" 
+            placeholder="Enter your full name" formControlName="name" [class.is-invalid]="regForm.controls['name'].invalid && regForm.controls['name'].touched">
+            <div *ngIf = "regForm.controls['name'].errors && (regForm.controls['name'].touched)">
+                <small class = "text-danger" *ngIf="regForm.controls['name'].errors?.['required']">Name is required</small>
+                <small class = "text-danger" *ngIf="regForm.controls['name'].errors?.['minlength']">Name must be at least 2 characters long</small>
+                <small class = "text-danger" *ngIf="regForm.controls['name'].errors?.['nameNotMatch']">Name can not contained special character</small>
+            </div>
+        </div>
+        <div class = "mb-3">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" class="form-control" 
+            placeholder="Enter your email" formControlName="email" [class.is-invalid]="regForm.controls['email'].invalid && regForm.controls['email'].touched"/>
+             <div *ngIf="regForm.controls['email'].errors && (regForm.controls['email'].touched)">
+                <small class = "text-danger" *ngIf="regForm.controls['email'].errors?.['required']">Email is required</small>
+                <small class = "text-danger" *ngIf="regForm.controls['email'].errors?.['email']">Invalid email format</small>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" class="form-control" 
+            placeholder="Enter your password" formControlName="password" [class.is-invalid]="regForm.get('password')?.invalid && regForm.get('password')?.touched">
+            <div *ngIf="regForm.get('password')?.errors && regForm.get('password')?.touched">
+                <small class = "text-danger" *ngIf="regForm.get('password')?.errors?.['required']">Password is required</small>
+                <small class = "text-danger" *ngIf="regForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters long</small>
+            </div>
+        </div>
+        <div class = "mb-3">
+            <label for="re-password">Re-enter Password:</label>
+            <input type="password" id="re-password" name="re-password" class="form-control" 
+            placeholder="Re-enter your password" formControlName="rePassword" [class.is-invalid]="regForm.get('rePassword')?.touched && (regForm.get('rePassword')?.errors || regForm.errors?.['passwordMismatch'])">
+            <div *ngIf="regForm.get('rePassword')?.touched">
+                <small class = "text-danger" *ngIf="regForm.get('rePassword')?.errors?.['required']">Re-entering password is required</small>
+                <small class = "text-danger" *ngIf="regForm.get('rePassword')?.errors?.['minlength']">Re-entering password must be at least 6 characters long</small>
+                <small class = "text-danger" *ngIf="regForm.errors?.['passwordMismatch']">Passwords do not match</small>
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary">Register</button>
+        <button type="button" class="btn btn-secondary ms-2" (click)="setDefaultValues()">Default Values</button>
+    </form>
+</div>

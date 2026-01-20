@@ -1,0 +1,53 @@
+  <!-- <h1 class="title">Welcome K234112E to Angular</h1> -->
+   <!-- <app-about></app-about> -->
+  <!-- <app-contact></app-contact> -->
+  <!-- <app-mybinding></app-mybinding> -->
+  <!-- <app-ptb1></app-ptb1> -->
+  <!-- <app-ptb2></app-ptb2> -->
+  <!-- <app-learndirective></app-learndirective> -->
+  <!-- <h3>Product Lists 1</h3>
+  <app-listproduct1></app-listproduct1>
+  <h3>Product Lists 2</h3>
+  <app-listproduct2></app-listproduct2> -->
+  <!-- <h3>Customer's product</h3>
+  <app-customer></app-customer> -->
+  <!-- <h3>Product Lists 3</h3>
+  <app-listproduct3></app-listproduct3> -->
+  <!-- <app-exercise18></app-exercise18> -->
+<div id = "container">
+  <ul>
+      <li><a routerLink="/not-found">HOME</a></li>
+      <li><a href = "#">PRODUCTS</a>
+        <ul>
+          <li><a routerLink="/product1">Product 1</a></li>
+          <li><a routerLink="/product2">Product 2</a></li>
+          <li><a routerLink="/product3">Product 3</a></li>
+        </ul>
+      </li>
+      <li><a href = "#">CUSTOMERS</a>
+        <ul>
+          <li><a routerLink="/list-customer">Customer List</a></li>
+          <li><a routerLink="/list-customer-service">Customer List - Service</a></li>
+          <li><a routerLink="/list-customer-http-service">Customer List - HTTP Service</a></li>
+        </ul>
+      </li>
+      <li><a href = "#">FORM</a>
+        <ul>
+          <li><a routerLink="/forms">Form</a></li>
+          <li><a routerLink="/forms-reactive">Reactive Form</a></li>
+        </ul>
+      </li>
+      <li><a href = "#">EXTERNAL API</a>
+        <ul>
+          <li><a routerLink="/exercise26">Exercise 26</a></li>
+          <li><a routerLink="/exercise27">Exercise 27</a></li>
+          <li><a href = "#">Exercise 28</a></li>
+        </ul>
+      </li>
+      <li><a href = "#">HTML DOM</a></li>
+      <li><a routerLink="/introduction">ABOUT</a></li>
+    </ul>
+  </div>
+<div class="main-content">
+    <router-outlet></router-outlet>
+</div>

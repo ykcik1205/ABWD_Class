@@ -1,0 +1,55 @@
+<div class="container-fluid">
+    <form #registerForm="ngForm" (ngSubmit)="onSubmit()">
+        <h3 class = "text-center">Courses Register Form</h3>
+        <div class="mb-3">
+            <label for="name">Full Name:</label>
+            <input type="text" #name="ngModel" id="name" name="name" class="form-control" 
+            placeholder="Enter your full name" [(ngModel)]="studentModel.name" required [class.is-invalid]="name.invalid && (name.touched || submitted)">
+            <small class = "text-danger" [class.d-none]="!name.invalid || (name.touched || submitted)">Name is required</small>
+        </div>
+        <div class = "mb-3">
+            <label for="email">Email:</label>
+            <input type="email" [email]="true" #email="ngModel" id="email" name="email" required class="form-control" 
+            placeholder="Enter your email" [(ngModel)]="studentModel.email" [class.is-invalid]="email.invalid && (email.touched || submitted)"/>
+            <div *ngIf="email.errors && (email.invalid || email.touched || submitted)">
+                <small class = "text-danger" [class.d-none]="!email.errors['required']">Email is required</small>
+                <small class = "text-danger" [class.d-none]="!email.errors['email']">Invalid email format</small>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="phone">Phone:</label>
+            <input type="text" id="phone" name="phone" class="form-control" 
+            placeholder="Enter your phone number" [(ngModel)]="studentModel.phone">
+        </div>
+        <div class="mb-3">
+            <label for="course">Course:</label>
+            <select id="course" name="course" class="form-select" 
+            [(ngModel)]="studentModel.course" #course="ngModel"
+            [class.is-invalid]="errFlag && (course.touched || submitted)" (blur)="validateCourse(course.value)"
+            (change)="validateCourse(course.value)">
+                <option value="none">------</option>
+                <option *ngFor="let course of courses">{{ course }}</option>
+            </select>
+            <small class="text-danger" [class.d-none]="!errFlag || (!course.touched && !submitted)">Course is required</small>
+        </div>
+        <div class="mb-3">
+            <label>Time:</label>
+            <div>
+                <input type="radio" id="morning" name="time" 
+                value = "morning" ngModel>
+                <label for="morning">Morning</label>
+                <input type="radio" id="night" name="time" 
+                value = "night" ngModel class = "ms-3">
+                <label for="night">Night</label>
+            </div>
+        </div>
+        <div class = "mb-3">
+            <input type = "checkbox" id="agree" name="agree" [(ngModel)]="agree" #agreeCheckbox="ngModel" required>
+            <label for="agree">I agree to the terms and conditions</label>
+            <small class="text-danger d-block" [class.d-none]="agree || (agreeCheckbox.touched || submitted)">You must agree before submitting</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+    <!-- <p>{{registerForm.value | json}}</p>
+    <p>{{ studentModel | json }}</p> -->
+</div>

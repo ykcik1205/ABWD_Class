@@ -1,0 +1,29 @@
+/* basic responsive table */
+.products-table{
+  width:100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* giới hạn cột, cho wrap */
+}
+.products-table th, .products-table td{
+  padding: 8px;
+  vertical-align: top;
+  border-bottom: 1px solid #eee;
+}
+.products-table th{ text-align: left; }
+
+/* mô tả cho phép xuống dòng và giới hạn chiều rộng */
+.products-table .desc-col, .products-table .description{
+  max-width: 40ch;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* ảnh responsive, giới hạn kích thước để không phá layout */
+.product-image{
+  max-width: 120px;
+  max-height: 120px;
+  width: auto;
+  height: auto;
+  display:block;
+}
